@@ -10,7 +10,7 @@ Based on [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet), this a
 
 This is a community adaptation, **not an official OpenAI or DeepSeek product**. Code and assets have different licenses; see the license section below.
 
-> [Download the DSWhale v0.2.13 prerelease for macOS and Windows](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13). DSWhale is based on [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13).
+> [Download the DSWhale v0.2.13 release for macOS and Windows](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13). DSWhale is based on [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13).
 
 ## Preview
 

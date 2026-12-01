@@ -10,7 +10,7 @@
 
 本项目为社区改造版，**不是 OpenAI 或 DeepSeek 官方产品**。代码与素材采用不同许可，详见文末说明。
 
-> [下载 DSWhale v0.2.13 预发布版（macOS 和 Windows）](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)。DSWhale 基于 [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13) 改造。
+> [下载 DSWhale v0.2.13 正式版（macOS 和 Windows）](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)。DSWhale 基于 [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13) 改造。
 
 ## 效果预览
 

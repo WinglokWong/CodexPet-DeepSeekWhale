@@ -10,7 +10,7 @@ Codex を使う時間に寄り添う、macOS・Windows x64 用のデスクトッ
 
 本プロジェクトはコミュニティによる改造版であり、**OpenAI または DeepSeek の公式製品ではありません**。コードと素材には異なるライセンスが適用されます。末尾の説明をご確認ください。
 
-> [DSWhale v0.2.13 プレリリース（macOS・Windows）をダウンロード](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)。DSWhale は [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13) をベースにしています。
+> [DSWhale v0.2.13 正式版（macOS・Windows）をダウンロード](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)。DSWhale は [CodexPet-DSH-macOS v0.2.13](https://github.com/Lucifer-962301/CodexPet-DSH-macOS/releases/tag/v0.2.13) をベースにしています。
 
 ## プレビュー
 
