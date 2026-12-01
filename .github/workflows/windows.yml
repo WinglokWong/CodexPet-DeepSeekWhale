@@ -1,0 +1,56 @@
+name: Windows x64 portable build
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install build dependencies
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm ci --prefix dsh-pet/dsh-pet --ignore-scripts --legacy-peer-deps --include=dev --replace-registry-host=always
+      - name: Run application tests
+        run: npm test
+      - name: Build Windows x64 ZIP
+        run: npm run package:win
+      - name: Verify the exported ZIP and run the extracted app
+        shell: pwsh
+        run: |
+          $zip = Get-Item 'dist/CodexPet-DeepSeekWhale-*-win-x64.zip'
+          $expected = ((Get-Content -LiteralPath ($zip.FullName + '.sha256') -Raw) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $zip.FullName).Hash -ne $expected) { throw 'ZIP checksum mismatch' }
+          $dest = Join-Path $env:RUNNER_TEMP '桌宠 Windows test'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $dest
+          $app = Join-Path $dest 'DSWhale'
+          node scripts/verify-packaged.mjs $app
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          $env:CODEX_HOME = Join-Path $dest 'codex-home'
+          $env:CODEX_PET_TEST_DATA = Join-Path $dest 'pet-data'
+          $env:DSH_PET_SMOKE = '1'
+          $env:CODEX_PET_PACKAGE_SMOKE = '1'
+          $env:DSH_PET_SMOKE_OUT = Join-Path $dest 'pet.png'
+          $pet = Start-Process -FilePath (Join-Path $app 'DSWhale.exe') -PassThru
+          if (!$pet.WaitForExit(90000)) { $pet.Kill(); throw 'Pet startup timed out' }
+          if ($pet.ExitCode -ne 0 -or !(Test-Path -LiteralPath $env:DSH_PET_SMOKE_OUT)) { throw 'Pet window smoke check failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodexPet-DeepSeekWhale-Windows-x64
+          path: |
+            dist/CodexPet-DeepSeekWhale-*-win-x64.zip
+            dist/CodexPet-DeepSeekWhale-*-win-x64.zip.sha256
+          if-no-files-found: error

@@ -1,0 +1,2 @@
+# 单包工程；构建工具版本由 package.json 固定，避免旧 override 重新引入漏洞。
+packages: []

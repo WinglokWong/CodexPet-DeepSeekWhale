@@ -1,0 +1,16 @@
+{
+  "name": "codex-pet-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node codex-pet/start.mjs",
+    "test": "node --test codex-pet/*.test.mjs",
+    "hooks:install": "node codex-pet/install-hooks.mjs",
+    "package:mac": "node scripts/package-mac.mjs",
+    "package:win": "node scripts/package-win.mjs",
+    "release:source": "node scripts/export-release-source.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0"
+  }
+}

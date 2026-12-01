@@ -1,0 +1,32 @@
+DSWhale 0.2.13 · Windows x64 便携版
+
+首次启动
+
+1. 在 Windows 10／11 的 Intel 或 AMD 64 位电脑上，将 ZIP 和配套的 .sha256 文件放到同一文件夹。
+2. 在该文件夹打开 PowerShell。下面两条命令分别显示实际和预期的 SHA-256，比较两行的 64 位十六进制值，大小写均可。
+   (Get-FileHash '.\CodexPet-DeepSeekWhale-0.2.13-win-x64.zip' -Algorithm SHA256).Hash
+   Get-Content '.\CodexPet-DeepSeekWhale-0.2.13-win-x64.zip.sha256'
+3. 在资源管理器中右键 ZIP，选择“全部解压”，将整个 DSWhale 文件夹保存在长期使用的位置。
+4. 双击文件夹里的 DSWhale.exe。动画、运行库和许可均随包提供，移动时请移动整个文件夹。这是未签名的测试构建。
+
+从 Codex Pet 升级时，先关闭旧版的开机自启并退出旧版，再从新位置启动 DSWhale。偏好会继续沿用；如使用任务联动或开机自启，请在新版菜单中重新配置。
+
+使用桌宠
+
+拖动桌宠可以调整位置。右键桌宠，或点击任务栏通知区域（时钟旁，可能在折叠菜单内）的宠物图标，可以选择动作、置顶、语言、开机自启或退出。
+
+连接 Codex（可选）
+
+普通桌宠可独立使用。如需查看额度或同步任务，请安装并登录 Windows 原生 Codex CLI。若使用自定义位置，可将环境变量 CODEX_PET_CODEX_PATH 设为原生 codex.exe 的绝对路径，再重新启动桌宠。
+
+点击桌宠可查看当前 Codex 账号提供的额度。要接收任务状态，选择菜单中的“安装 Codex 任务联动”，然后在 Codex CLI 中打开 /hooks，审核桌宠条目。新建或恢复任务后，可用“检查 Codex 联动”查看事件是否送达。Windows 便携版读写当前 Windows 用户的配置；仅安装在 WSL 内的 CLI 和配置属于另一套环境。
+
+通常的 C:\Windows 系统目录支持 PowerShell 和 cmd 运行联动。如果 Windows 系统目录本身含空格或特殊字符，请使用 PowerShell 作为 Codex 的 hook 运行环境。桌宠的解压路径可以包含空格或中文。
+
+偏好与卸载
+
+偏好和事件文件在 %APPDATA%\Codex Pet，任务联动配置默认在 %USERPROFILE%\.codex\hooks.json。若设置 CODEX_HOME，则使用该目录中的 hooks.json。移动应用前先关闭“开机自启”，移动后可重新开启；已安装联动的用户还需在新位置重新安装联动。
+
+卸载时，在菜单关闭“开机自启”并退出桌宠，再删除解压的文件夹。如已安装联动，仅删除 hooks.json 中指向此桌宠的处理器。若要同时清除偏好，可删除 %APPDATA%\Codex Pet。
+
+素材来源与授权见 resources\app\ASSET_LICENSE.md，代码与第三方组件许可见同目录的 LICENSE、THIRD_PARTY_NOTICES.md 和 licenses 文件夹。
