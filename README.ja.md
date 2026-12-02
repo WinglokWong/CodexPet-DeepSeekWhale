@@ -131,7 +131,7 @@ Electron はプロジェクトの `.runtime/electron/` に配置されます。�
 | macOS の両アーキテクチャの DMG 作成（macOS 上で実行） | `npm run package:mac` |
 | Mac のいずれか一方だけ作成 | `npm run package:mac -- arm64` または `npm run package:mac -- x64` |
 
-配布ファイルと同名の `.sha256` は `dist/` に出力されます。v0.2.13 は Apple シリコンの実機でデスクトップ表示、Dock、メニューバーとアニメーション再生を確認しています。Intel Mac と Windows x64 はパッケージ構成とチェックサムを確認済みです。これらの実機、最低対応 macOS、別のクリーンな Mac での検証は未実施です。
+配布ファイルと同名の `.sha256` は `dist/` に出力されます。v0.2.14 は Apple シリコンの実機で Dock とメニューバーを確認済みです。Windows x64 では、展開したアプリでデスクトップのショートカット検出、公式 Codex CLI との通信、トレイとアニメーション再生を確認しました。Intel 版はアーキテクチャと署名を確認済みで、Intel Mac 実機での検証は未実施です。[Windows での検証記録](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/actions/runs/46799356582)
 
 </details>
 

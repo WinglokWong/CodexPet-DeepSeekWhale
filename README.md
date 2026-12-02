@@ -27,7 +27,7 @@
 
 - 发布页提供每个安装包对应的 `.sha256` 文件。Mac 版采用本地临时签名，未经 Apple 公证。Windows 版未签名。若 macOS 阻止打开，请先核对下载来源和校验值，个人设备可按「系统设置 → 隐私与安全性」中的系统提示操作。
 - 从 **Codex Pet** 升级时，先关闭旧版的「开机自启」并退出，再打开 DSWhale。原有偏好会继续沿用。使用过自启或任务联动的用户，请在新位置重新启用相应功能。
-- Apple 芯片版已实机验证桌宠窗口、Dock 和菜单栏。Intel 与 Windows 安装包已检查架构和完整性，对应平台的实机验收仍待完成。更多安装和校验步骤见 [macOS 安装说明](packaging/安装说明.txt) 和 [Windows 使用说明](packaging/Windows-使用说明.txt)。
+- Apple 芯片版已实机验证窗口、Dock 和菜单栏。Windows x64 成品已验证桌面快捷方式查找、与官方 Codex CLI 的通信、托盘和动画播放。Intel 包已检查架构与签名，仍待 Intel Mac 实机验收。[Windows 原生验证记录](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/actions/runs/46799356582)。更多安装和校验步骤见 [macOS 安装说明](packaging/安装说明.txt) 和 [Windows 使用说明](packaging/Windows-使用说明.txt)。
 
 </details>
 
