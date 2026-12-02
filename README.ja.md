@@ -6,7 +6,7 @@
 
 DSWhale は macOS と Windows で動くデスクトップペットです。画面の端を走ったり、カニ歩きをしたりするペットを、ドラッグで好きな場所に移せます。Codex と連携すると、作業の進み具合や利用枠の残りを吹き出しで確認できます。
 
-[DSWhale v0.2.14 をダウンロード](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
+[macOS 版 v0.2.15](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.15) · [Windows 版 v0.2.14](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="中国語のタスク状態と英語の利用枠を吹き出しで表示するペット">
 
@@ -16,10 +16,10 @@ DSWhale は macOS と Windows で動くデスクトップペットです。画�
 
 ペットだけで遊ぶ場合は、下のファイルひとつで始められます。Node.js、DSH、Codex アカウントや API キーの準備は不要です。
 
-| お使いの環境 | v0.2.14 | 起動方法 |
+| お使いの環境 | ダウンロード | 起動方法 |
 | --- | --- | --- |
-| Apple シリコン搭載 Mac（macOS 12 以降） | [DMG · arm64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-arm64.dmg) | DMG を開き、`DSWhale.app` を「アプリケーション」にコピーして、そこから起動します。 |
-| Intel 搭載 Mac（macOS 12 以降） | [DMG · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-x64.dmg) | 同じ手順で「アプリケーション」から起動します。 |
+| Apple シリコン搭載 Mac（macOS 12 以降） | [DMG · arm64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-arm64.dmg) | DMG を開き、`DSWhale.app` を「アプリケーション」にコピーして、そこから起動します。 |
+| Intel 搭載 Mac（macOS 12 以降） | [DMG · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-x64.dmg) | 同じ手順で「アプリケーション」から起動します。 |
 | Windows 10／11（Intel・AMD の x64） | [ポータブル ZIP · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | 長く使う場所に ZIP をすべて展開し、`DSWhale` フォルダーの `DSWhale.exe` を開きます。 |
 
 Mac の種類はアップルメニューの「この Mac について」で確認できます。起動すると Dock とメニューバーの両方に DSWhale が表示されます。Windows の操作メニューはタスクバーの通知領域にあります。

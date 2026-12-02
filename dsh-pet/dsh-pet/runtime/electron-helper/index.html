@@ -66,10 +66,11 @@
       /* 余额气泡：与浏览器 overlay 同一套视觉（白色圆润泡 + 峰/谷/错误着色），
          尺寸随宠物宽度 var(--pet-size) 等比缩放；字体使用系统字体，不分发字体文件 */
       .pet-bubble {
+        --head-offset: calc(var(--pet-size, 462px) * 0.108);
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        bottom: calc(100% - var(--pet-size, 462px) * 0.108);
+        bottom: calc(100% - var(--head-offset));
         min-width: calc(var(--pet-size, 462px) * 0.26);
         max-width: calc(var(--pet-size, 462px) * 0.5);
         padding: calc(var(--pet-size, 462px) * 0.022) calc(var(--pet-size, 462px) * 0.03);
@@ -102,6 +103,14 @@
       }
       .pet-bubble.is-on {
         opacity: 1;
+      }
+      .pet-bubble.is-below {
+        /* Move from the head anchor to the feet without changing offsetTop. */
+        transform: translate(-50%, calc(100% + var(--pet-size, 462px) * 9 / 16 - var(--head-offset)));
+      }
+      .pet-bubble.is-below::after {
+        bottom: 100%;
+        transform: translateX(-50%) rotate(180deg);
       }
       /* 碎碎念变体：与浏览器 overlay 一致 —— 字号缩到余额气泡的 0.75、取消 nowrap 允许换行、
          宽度随文字数量自适应（短句窄框、长句封顶绕行），高度随行数自然增长 */

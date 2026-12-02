@@ -2,14 +2,14 @@ import { packager } from '@electron/packager';
 import { cp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { copyElectronLicenses, electronVersion, productName, releaseName, root, stageApplication, version } from './stage-app.mjs';
+import { copyElectronLicenses, electronVersion, macVersion as version, productName, releaseName, root, stageApplication } from './stage-app.mjs';
 
 const architectures = process.argv.slice(2).length ? process.argv.slice(2) : ['arm64', 'x64'];
 if (process.platform !== 'darwin') throw new Error('请在 macOS 上打包');
 if (architectures.some(arch => !['arm64', 'x64'].includes(arch))) throw new Error('仅支持 arm64 / x64');
 const stage = join(root, 'build/mac-app');
 await rm(stage, { recursive: true, force: true });
-await stageApplication(stage);
+await stageApplication(stage, version);
 await cp(join(root, 'packaging/安装说明.txt'), join(stage, '安装说明.txt'));
 for (const arch of architectures) {
   const paths = await packager({ dir: stage, name: productName, appBundleId: 'local.codex-pet.desktop',

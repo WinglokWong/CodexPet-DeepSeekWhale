@@ -1,4 +1,4 @@
-DSWhale 0.2.14 — macOS 桌宠
+DSWhale 0.2.15 — macOS 桌宠
 
 系统要求：macOS 12 或更新版本。
 Apple 芯片（M1/M2/M3/M4 等）请选择 arm64；Intel 芯片请选择 x64。

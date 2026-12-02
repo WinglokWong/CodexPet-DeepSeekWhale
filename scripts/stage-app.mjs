@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const productName = 'DSWhale';
 export const releaseName = 'CodexPet-DeepSeekWhale';
-export const version = '0.2.14';
+export const macVersion = '0.2.15';
+export const windowsVersion = '0.2.14';
 export const electronVersion = '43.3.0';
 
 // Both distributions ship only the standalone app, never the development tree.
-export async function stageApplication(stage) {
+export async function stageApplication(stage, version) {
   const source = join(root, 'dsh-pet/dsh-pet');
   execFileSync(process.execPath, [join(source, 'scripts/build-desktop-core.mjs')], { cwd: source, stdio: 'inherit' });
   await mkdir(join(stage, 'codex-pet'), { recursive: true });

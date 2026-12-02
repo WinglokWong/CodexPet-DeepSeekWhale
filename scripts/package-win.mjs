@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { cp, mkdir, mkdtemp, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { copyElectronLicenses, electronVersion, productName, releaseName, root, stageApplication, version } from './stage-app.mjs';
+import { copyElectronLicenses, electronVersion, productName, releaseName, root, stageApplication, windowsVersion as version } from './stage-app.mjs';
 
 const runtimeZip = `electron-v${electronVersion}-win32-x64.zip`;
 // Published in the Electron v43.3.0 release's SHASUMS256.txt.
@@ -58,7 +58,7 @@ await mkdir(output, { recursive: true });
 const work = await mkdtemp(join(root, 'build/win-'));
 try {
   const stage = join(work, 'app');
-  await stageApplication(stage);
+  await stageApplication(stage, version);
   const [packaged] = await packager({
     dir: stage, name: productName, platform: 'win32', arch: 'x64', electronVersion,
     icon: join(root, 'packaging/codex-pet.ico'),

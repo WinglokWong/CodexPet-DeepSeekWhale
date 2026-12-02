@@ -6,7 +6,7 @@
 
 DSWhale is an animated desktop pet for macOS and Windows. Drag it around your screen, pick an animation, or connect it to Codex to see what your current turn is doing. The pet runs on its own without a Codex account, DSH, or an API key.
 
-[Download DSWhale v0.2.14 for macOS or Windows](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
+[Download for macOS · v0.2.15](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.15) · [Download for Windows · v0.2.14](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="A blue whale-themed pet displays a Chinese task status and an English Codex Usage bubble.">
 
@@ -14,10 +14,10 @@ DSWhale is an animated desktop pet for macOS and Windows. Drag it around your sc
 
 ## Download and install
 
-| Your computer | Download v0.2.14 | First launch |
+| Your computer | Download | First launch |
 | --- | --- | --- |
-| Mac with Apple silicon, macOS 12 or later | [Apple silicon DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-arm64.dmg) | Drag `DSWhale.app` to Applications, eject the DMG, then open DSWhale. |
-| Intel Mac, macOS 12 or later | [Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-x64.dmg) | Follow the same steps. Find your chip under **Apple menu → About This Mac**. |
+| Mac with Apple silicon, macOS 12 or later | [Apple silicon DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-arm64.dmg) | Drag `DSWhale.app` to Applications, eject the DMG, then open DSWhale. |
+| Intel Mac, macOS 12 or later | [Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-x64.dmg) | Follow the same steps. Find your chip under **Apple menu → About This Mac**. |
 | Windows 10 or 11, Intel or AMD x64 | [Windows portable ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | **Extract all** to a folder you plan to keep, then open `DSWhale/DSWhale.exe`. |
 
 The downloads include the runtime and animations. Each has a matching `.sha256` file on the release page. The Mac apps use ad hoc signatures and have no Apple notarization. The Windows executable is unsigned. The Apple silicon app has been run on hardware. The packaged Windows x64 app passed checks for desktop shortcut discovery, communication with the official Codex CLI, tray controls, and animation playback. The Intel binary has been checked for architecture and signing and still needs testing on an Intel Mac. [Windows validation](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/actions/runs/46799356582)

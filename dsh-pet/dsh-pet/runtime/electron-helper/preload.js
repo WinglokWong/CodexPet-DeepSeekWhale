@@ -21,6 +21,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('petBridge', {
   codexMode: process.argv.includes('--codex-pet'),
+  macDesktopPet: process.platform === 'darwin' && process.argv.includes('--codex-pet'),
   packagedMode: process.argv.includes('--codex-pet-packaged'),
   diagnostics() { return ipcRenderer.invoke('pet:diagnostics'); },
   installHooks() { return ipcRenderer.invoke('pet:install-hooks'); },

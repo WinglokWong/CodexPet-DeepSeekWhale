@@ -439,6 +439,8 @@ function createPetWindows() {
       useContentSize: true,
       transparent: true,
       frame: false,
+      // The transparent margin above the pet must be able to cross the macOS menu bar.
+      enableLargerThanScreen: macDesktopPet,
       alwaysOnTop,
       skipTaskbar: !macDesktopPet,
       resizable: false,
@@ -1126,6 +1128,20 @@ async function startDesktop() {
               return {width:video.videoWidth,height:video.videoHeight,source:video.src,packaged:window.petBridge.packagedMode};
             })()`);
             if (!first.isAlwaysOnTop()) throw new Error('Window layer did not update');
+            if (macDesktopPet) {
+              const spriteInset = await first.webContents.executeJavaScript(`(async () => {
+                const s = sprites[0];
+                s.customPos = { rx: (PRIMARY_AREA.x + PRIMARY_AREA.width / 2) / VIEW.w,
+                  ry: (PRIMARY_AREA.y + s.halfH) / VIEW.h };
+                s.position();
+                await window.petBridge.preferences(); // Let the preceding bounds IPC reach the main process.
+                return toScreen(s.el.getBoundingClientRect().top);
+              })()`);
+              const top = first.getContentBounds().y + spriteInset;
+              if (Math.abs(top - screen.getPrimaryDisplay().workArea.y) > first.webContents.getZoomFactor()) {
+                throw new Error('Pet could not reach the top of the macOS work area: ' + top);
+              }
+            }
             writeFileSync(smokeOut, (await first.webContents.capturePage()).toPNG());
             console.log('[DSWhale] package smoke PASS', JSON.stringify(result));
             app.quit(); return;

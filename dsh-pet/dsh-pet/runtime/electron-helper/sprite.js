@@ -248,6 +248,7 @@ class PetSprite {
   // 主进程侧（bounds/去重/碰撞 broker）完全不用改。
   sendBounds(px, py) {
     this.pos = { x: Math.round(px), y: Math.round(py) };
+    this.positionBubble();
     window.__dshPetDebug.dragPos = { x: this.pos.x, y: this.pos.y };
     if (window.petBridge) {
       // 完整状态一次捎带：size/bottomPad 让静止宠物从首帧起就登记进碰撞站场
@@ -1398,6 +1399,23 @@ class PetSprite {
   }
 
   renderBubble() {
+    this.renderBubbleContents();
+    this.positionBubble();
+  }
+
+  positionBubble() {
+    if (!window.petBridge?.macDesktopPet || !this.bubble.classList.contains('is-on')) return;
+    const visible = this.visibleClampRect();
+    if (!visible) return;
+    // offsetTop excludes the transform used to flip the bubble, so it always
+    // describes the normal placement. All distances here are local CSS pixels.
+    const top = this.margin.t + this.bubble.offsetTop;
+    const roomAbove = top + this.bubble.offsetHeight - visible.y;
+    const roomBelow = visible.y + visible.h - (this.margin.t + this.height);
+    this.bubble.classList.toggle('is-below', top < visible.y && roomBelow > roomAbove);
+  }
+
+  renderBubbleContents() {
     if (this.usageLines) {
       this.bubble.classList.add('is-whisper', 'is-on');
       this.bubble.classList.remove(S.MEME_BUBBLE_CLASS);
