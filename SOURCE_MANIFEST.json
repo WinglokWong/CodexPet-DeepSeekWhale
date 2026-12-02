@@ -381,6 +381,7 @@
     "packaging/安装说明.txt",
     "packaging/验证记录.md",
     "scripts/export-release-source.mjs",
+    "scripts/fixtures/windows-codex-main.cjs",
     "scripts/package-mac.mjs",
     "scripts/package-win.mjs",
     "scripts/stage-app.mjs",
