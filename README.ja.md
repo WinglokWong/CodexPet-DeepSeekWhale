@@ -6,7 +6,7 @@
 
 DSWhale は macOS と Windows で動くデスクトップペットです。画面の端を走ったり、カニ歩きをしたりするペットを、ドラッグで好きな場所に移せます。Codex と連携すると、作業の進み具合や利用枠の残りを吹き出しで確認できます。
 
-[DSWhale v0.2.13 をダウンロード](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)
+[DSWhale v0.2.14 をダウンロード](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="中国語のタスク状態と英語の利用枠を吹き出しで表示するペット">
 
@@ -16,11 +16,11 @@ DSWhale は macOS と Windows で動くデスクトップペットです。画�
 
 ペットだけで遊ぶ場合は、下のファイルひとつで始められます。Node.js、DSH、Codex アカウントや API キーの準備は不要です。
 
-| お使いの環境 | v0.2.13 | 起動方法 |
+| お使いの環境 | v0.2.14 | 起動方法 |
 | --- | --- | --- |
-| Apple シリコン搭載 Mac（macOS 12 以降） | [DMG · arm64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-arm64.dmg) | DMG を開き、`DSWhale.app` を「アプリケーション」にコピーして、そこから起動します。 |
-| Intel 搭載 Mac（macOS 12 以降） | [DMG · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-x64.dmg) | 同じ手順で「アプリケーション」から起動します。 |
-| Windows 10／11（Intel・AMD の x64） | [ポータブル ZIP · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-win-x64.zip) | 長く使う場所に ZIP をすべて展開し、`DSWhale` フォルダーの `DSWhale.exe` を開きます。 |
+| Apple シリコン搭載 Mac（macOS 12 以降） | [DMG · arm64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-arm64.dmg) | DMG を開き、`DSWhale.app` を「アプリケーション」にコピーして、そこから起動します。 |
+| Intel 搭載 Mac（macOS 12 以降） | [DMG · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-x64.dmg) | 同じ手順で「アプリケーション」から起動します。 |
+| Windows 10／11（Intel・AMD の x64） | [ポータブル ZIP · x64](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | 長く使う場所に ZIP をすべて展開し、`DSWhale` フォルダーの `DSWhale.exe` を開きます。 |
 
 Mac の種類はアップルメニューの「この Mac について」で確認できます。起動すると Dock とメニューバーの両方に DSWhale が表示されます。Windows の操作メニューはタスクバーの通知領域にあります。
 
@@ -47,7 +47,7 @@ Mac の種類はアップルメニューの「この Mac について」で確�
 
 ## Codex との連携（任意）
 
-**利用枠の確認**には、インストールしてログイン済みの Codex が必要です。Windows では Windows ネイティブ版の Codex CLI を使います。ペットをクリックすると、アカウントが提供する短期・週間の残量と、現地時刻でのリセット日時が約 12 秒間表示されます。読み取り専用の `account/rateLimits/read` を使い、照会結果は 30 秒間再利用します。この操作にタスク用の hooks は不要です。
+**利用枠の確認**には、インストールしてログイン済みの Codex が必要です。Windows ではデスクトップ版 Codex に同梱の CLI も自動検出します。デスクトップから Codex を起動している場合は、ペットを右クリックし、「Codex CLI のパス」→「Codex のアプリまたはショートカットを選択…」から普段使うアプリまたはショートカットを選べます。DSWhale は CLI を確認して選択を保存します。ペットをクリックすると、アカウントが提供する短期・週間の残量と、現地時刻でのリセット日時が約 12 秒間表示されます。読み取り専用の `account/rateLimits/read` を使い、照会結果は 30 秒間再利用します。この操作にタスク用の hooks は不要です。
 
 **タスク状態を表示する**には、Codex のイベントをペットに伝える hooks を設定します。
 
@@ -70,7 +70,7 @@ Mac の種類はアップルメニューの「この Mac について」で確�
 
 | 症状 | 確認すること |
 | --- | --- |
-| ペットをクリックしても利用枠が出ない | Codex がインストール済みでログインできるか確認します。独自の場所にある場合は `CODEX_PET_CODEX_PATH` に実行ファイルの絶対パスを設定して再起動します。Windows では `codex.exe` を指定します。 |
+| ペットをクリックしても利用枠が出ない | Windows では「Codex CLI のパス」で使用中の CLI を確認できます。見つからない場合は、Codex のアプリ、ショートカット、またはネイティブ版の `codex.exe` を選んでください。検出済みの場合はログイン状態を確認します。 |
 | 利用枠は出るのにタスク状態が変わらない | 「Codex 連携を確認」で設定と信頼状態を確認し、新しいタスクを実行してイベントが届くか確かめます。Windows ネイティブ版と WSL 内の Codex は別々の設定を使用します。 |
 | ログイン後にペットが見当たらない | Mac は「アプリケーション」、Windows は ZIP の展開先から起動します。アプリを移動した場合は「ログイン時に起動」を設定し直します。 |
 

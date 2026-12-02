@@ -6,7 +6,7 @@
 
 一只住在 macOS 或 Windows 桌面上的小鲸鱼。它会散步、打瞌睡，也能在你使用 Codex 时用气泡告诉你任务进展。桌宠可以独立使用。想查看剩余额度或同步任务时，再连接自己的 Codex 账号。
 
-**[下载 DSWhale v0.2.13 正式版](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)**
+**[下载 DSWhale v0.2.14 正式版](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)**
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="左侧是中文任务气泡，右侧是英文 Codex 额度气泡">
 
@@ -14,11 +14,11 @@
 
 ## 下载与安装
 
-| 你的电脑 | v0.2.13 安装包 | 首次启动 |
+| 你的电脑 | v0.2.14 安装包 | 首次启动 |
 | --- | --- | --- |
-| macOS 12 及以上，Apple 芯片（M 系列） | [下载 ARM64 DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-arm64.dmg) | 把 `DSWhale.app` 拖进「应用程序」，弹出 DMG，再打开应用 |
-| macOS 12 及以上，Intel 芯片 | [下载 Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-x64.dmg) | 与 Apple 芯片版相同 |
-| Windows 10／11，64 位 Intel 或 AMD 处理器 | [下载 x64 便携 ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-win-x64.zip) | **全部解压**到长期使用的位置，打开 `DSWhale` 文件夹，双击 `DSWhale.exe` |
+| macOS 12 及以上，Apple 芯片（M 系列） | [下载 ARM64 DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-arm64.dmg) | 把 `DSWhale.app` 拖进「应用程序」，弹出 DMG，再打开应用 |
+| macOS 12 及以上，Intel 芯片 | [下载 Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-x64.dmg) | 与 Apple 芯片版相同 |
+| Windows 10／11，64 位 Intel 或 AMD 处理器 | [下载 x64 便携 ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | **全部解压**到长期使用的位置，打开 `DSWhale` 文件夹，双击 `DSWhale.exe` |
 
 安装包自带运行环境，普通用户无需安装 Node.js、DSH 或填写 API Key。Mac 芯片类型可以在苹果菜单 →「关于本机」查看。运行时，Mac 的 Dock 和菜单栏都会显示图标。在 Windows 上，菜单入口位于时钟旁的通知区域。
 
@@ -45,7 +45,7 @@
 
 ## 连接 Codex（可选）
 
-先在本机安装并登录 Codex。macOS 支持 Codex／ChatGPT 应用内置的 CLI 或独立安装的 CLI。Windows 使用原生 `codex.exe`。仅在 WSL 中安装的 Codex 使用另一套环境。
+先在本机安装并登录 Codex。macOS 支持 Codex／ChatGPT 应用内置的 CLI 或独立安装的 CLI。Windows 版会自动寻找原生 CLI，包括 Codex 桌面应用附带的 CLI。若你平时从桌面启动 Codex，也可以右键桌宠，打开「Codex CLI 路径 → 选择 Codex 程序或快捷方式…」，选中平时使用的 Codex 程序或快捷方式。DSWhale 会验证 CLI 并记住选择。仅在 WSL 中安装的 Codex 使用另一套环境。
 
 **查看额度。** 单击桌宠即可查看当前账号提供的短期和每周剩余额度，以及按本地时间显示的重置时间。额度查询直接调用只读接口 `account/rateLimits/read`，无需安装任务 hooks。气泡约 12 秒后收起，30 秒内重复点击会复用查询结果。
 
@@ -68,7 +68,7 @@
 
 | 遇到的情况 | 可以这样处理 |
 | --- | --- |
-| 点击桌宠提示无法启动 Codex | 确认本机 Codex 已安装并登录。自定义安装可将 `CODEX_PET_CODEX_PATH` 设为 CLI 可执行文件的绝对路径，再启动桌宠。 |
+| 点击桌宠提示无法启动 Codex | Windows 上打开「Codex CLI 路径 → 查看当前路径…」检查实际使用的 CLI。未找到时，选桌面上的 Codex 程序或快捷方式，也可直接选原生 `codex.exe`。已找到但读不到额度时，检查本机 Codex 的登录状态。 |
 | 能看额度，但任务气泡没变化 | 打开「检查 Codex 联动」，核对安装路径和信任状态，再新建任务测试。如果移动过应用，请重新安装联动。 |
 | 重启电脑后找不到桌宠 | 从「应用程序」或 Windows 解压目录重新打开 DSWhale，也可以在菜单中开启「开机自启」。 |
 | 源码启动提示缺少 Electron、rolldown 或 shared-core.js | 按下一节依次安装依赖、生成桌面核心并下载 Electron。Mac 双击启动脚本找不到 Node.js 时，可从终端运行 `npm start`。 |

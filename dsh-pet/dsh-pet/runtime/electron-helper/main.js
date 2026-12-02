@@ -49,7 +49,7 @@ try {
 const { app, BrowserWindow, ipcMain, screen, shell, protocol } = electronApi;
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { readFileSync, writeFileSync } = require('node:fs');
+const { readFileSync, renameSync, writeFileSync } = require('node:fs');
 const fsPromises = require('node:fs/promises');
 // 点击穿透兜底通道的纯判定（不依赖 Electron 的 forward 鼠标钩子；见文件头注释）
 const { decideWindowIgnore } = require('./pointer-target.js');
@@ -799,6 +799,21 @@ async function startDesktop() {
   // configUrl 推导 = DSH webServer 端口，端口变化自动跟随
   const preferencesPath = path.join(app.getPath('userData'), 'codex-pet-preferences.json');
   const readPreferences = readPetPreferences;
+  const writePreferences = preferences => {
+    const temporary = preferencesPath + '.tmp';
+    writeFileSync(temporary, JSON.stringify(preferences, null, 2));
+    renameSync(temporary, preferencesPath);
+  };
+  const codexPathMenu = process.platform === 'win32' && process.env.CODEX_PET === '1'
+    ? require('./codex-path-menu.js').createCodexPathMenu({
+      dialog: electronApi.dialog,
+      desktopDirectory: app.getPath('desktop'),
+      resolver: require(path.join(process.env.CODEX_PET_ROOT, 'codex-pet/codex-path.cjs')),
+      readPreferences, writePreferences,
+      refreshTray() {
+        for (const win of windows.values()) if (!win.isDestroyed()) win.webContents.send('pet:tray-menu');
+      },
+    }) : null;
   secureHandle('pet:preferences', (event, patch) => {
     if (process.env.CODEX_PET !== '1') return {};
     const preferences = readPreferences();
@@ -808,7 +823,7 @@ async function startDesktop() {
       if (PetI18n.locales.includes(patch.locale)) preferences.locale = patch.locale;
       if (typeof patch.stationary === 'boolean') preferences.stationary = patch.stationary;
       if (typeof patch.alwaysOnTop === 'boolean') preferences.alwaysOnTop = patch.alwaysOnTop;
-      writeFileSync(preferencesPath, JSON.stringify(preferences, null, 2));
+      writePreferences(preferences);
       if (typeof patch.alwaysOnTop === 'boolean') {
         for (const win of windows.values()) {
           if (!win.isDestroyed()) applyPetWindowLayer(win, preferences.alwaysOnTop);
@@ -860,13 +875,18 @@ async function startDesktop() {
     }
     return tree;
   };
-  const buildNativeMenu = (tree, select) => {
+  const buildNativeMenu = (tree, win, select) => {
     const build = (nodes, depth = 0) => nodes.slice(0, 200).map(node => {
       const label = node.action === 'autostart' ? (autostart?.enabled() ? '✓ ' : '') + PetI18n.translate('开机自启', readPreferences().locale) : String(node.label || '').slice(0, 160);
       if (Array.isArray(node.children) && depth < 5) return { label, submenu: build(node.children, depth + 1) };
       return { label, click: () => select({ label, action: node.action, anim: node.anim }) };
     });
-    return electronApi.Menu.buildFromTemplate(build(tree));
+    const template = build(tree);
+    if (codexPathMenu) {
+      const check = tree.findIndex(node => node.action === 'diagnostics');
+      template.splice(check < 0 ? template.length : check + 1, 0, codexPathMenu(win));
+    }
+    return electronApi.Menu.buildFromTemplate(template);
   };
   secureHandle('pet:tray-update', async (event, tree) => {
     if (process.env.CODEX_PET !== '1' || !Array.isArray(tree) || !petTray) return;
@@ -876,7 +896,7 @@ async function startDesktop() {
     tree = await prepareMenuTree(tree);
     if (revision !== trayMenuRevision || win.isDestroyed() || !petTray || petTray.isDestroyed()) return;
     // Keep the native status menu attached. macOS opens it directly on left click.
-    trayMenu = buildNativeMenu(tree, leaf => {
+    trayMenu = buildNativeMenu(tree, win, leaf => {
       if (!win.isDestroyed()) win.webContents.send('pet:menu-action', leaf);
     });
     petTray.setContextMenu(trayMenu);
@@ -889,14 +909,14 @@ async function startDesktop() {
     if (win.isDestroyed()) return null;
     return new Promise(resolve => {
       let selected = null;
-      const menu = buildNativeMenu(tree, leaf => { selected = leaf; });
+      const menu = buildNativeMenu(tree, win, leaf => { selected = leaf; });
       menu.popup({ window: win, callback: () => resolve(selected) });
     });
   });
   secureHandle('pet:usage', async () => {
     if (process.env.CODEX_PET !== '1') return { lines: ['仅 DSWhale 模式可用'] };
     try { return { lines: await require(process.env.CODEX_PET_USAGE_MODULE).readUsage(readPreferences().locale) }; }
-    catch (error) { return { lines: ['Codex Usage', error.message] }; }
+    catch (error) { return { lines: ['Codex Usage', ...error.message.split('\n')] }; }
   });
   secureOn('pet:codex-quit', () => { if (process.env.CODEX_PET === '1') app.quit(); });
   secureOn('pet:open-site', (event, payload) => {
@@ -1090,6 +1110,7 @@ async function startDesktop() {
           }
           if (process.env.CODEX_PET_PACKAGE_SMOKE === '1') {
             if (!first.isVisible() || !petTray || !trayMenu) throw new Error('Pet window or tray menu missing');
+            if (process.platform === 'win32' && !trayMenu.getMenuItemById('codex-cli-path')) throw new Error('Codex CLI path menu missing');
             if (macDesktopPet && !app.dock.isVisible()) throw new Error('DSWhale Dock icon missing');
             const result = await first.webContents.executeJavaScript(`(async () => {
               const s = sprites[0];

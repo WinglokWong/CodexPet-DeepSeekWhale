@@ -1,6 +1,5 @@
-const { spawn } = require('node:child_process');
-const { createInterface } = require('node:readline');
-const { resolveCodexExecutable } = require('./codex-path.cjs');
+const { resolveCodexExecutableAsync } = require('./codex-path.cjs');
+const { requestCodex } = require('./codex-rpc.cjs');
 function formatUsage(result, locale = 'zh-CN') {
   locale = ['zh-CN', 'ja', 'en-US'].includes(locale) ? locale : 'zh-CN';
   const words = { 'zh-CN': ['短期', '每周', '5 小时', '重置：'], ja: ['短期', '週間', '5時間', 'リセット：'], 'en-US': ['Short-term', 'Weekly', '5-hour', 'Resets: '] }[locale];
@@ -20,46 +19,23 @@ function formatUsage(result, locale = 'zh-CN') {
   if (lines.length === 1) throw new Error('当前账户暂无可用额度窗口');
   return lines;
 }
-let pending, cached;
-function readUsage(locale) {
-  return readUsageData().then(result => formatUsage(result, locale));
-}
-function readUsageData() {
-  if (cached && Date.now() - cached.at < 30000) return Promise.resolve(cached.lines);
-  if (pending) return pending;
-  pending = new Promise((resolve, reject) => {
-    const { homedir } = require('node:os');
-    const executable = resolveCodexExecutable();
-    if (!executable) {
-      reject(new Error('无法启动 Codex，请检查安装'));
-      return;
-    }
-    const child = spawn(executable, ['app-server', '--stdio'], { cwd: homedir(), windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
-    const reader = createInterface({ input: child.stdout });
-    let done = false;
-    const finish = (error, lines) => {
-      if (done) return;
-      done = true; clearTimeout(timer); reader.close(); child.kill();
-      if (error) reject(error); else { cached = { at: Date.now(), lines }; resolve(lines); }
-    };
-    const timer = setTimeout(() => finish(new Error('读取超时，请稍后重试')), 15000);
-    const send = (id, method, params) => child.stdin.write(JSON.stringify({ id, method, params }) + '\n');
-    child.on('error', () => finish(new Error('无法启动 Codex，请检查安装')));
-    child.on('exit', () => { if (!done) finish(new Error('Codex 连接已断开')); });
-    child.stdin.on('error', () => finish(new Error('Codex 连接失败')));
-    reader.on('line', line => {
-      let message; try { message = JSON.parse(line); } catch { return; }
-      if (message.id !== 1 && message.id !== 2) return;
-      if (message.error) return finish(new Error('读取失败，请确认 Codex 已登录'));
-      if (message.id === 1) {
-        child.stdin.write(JSON.stringify({ method: 'initialized' }) + '\n');
-        send(2, 'account/rateLimits/read', { excludeResetCreditDetails: true });
-      } else {
-        try { finish(null, message.result); } catch (error) { finish(error); }
-      }
-    });
-    send(1, 'initialize', { clientInfo: { name: 'codex-pet', version: '0.1' } });
-  }).finally(() => { pending = null; });
-  return pending;
+// An in-flight request for a previous CLI must not supply the newly selected CLI's quota.
+const pending = new Map();
+let cached;
+async function readUsage(locale) {
+  const executable = await resolveCodexExecutableAsync();
+  if (cached && cached.executable === executable && Date.now() - cached.at < 30000) {
+    return formatUsage(cached.result, locale);
+  }
+  if (!pending.has(executable)) {
+    const request = requestCodex('account/rateLimits/read', { excludeResetCreditDetails: true }, { executable, timeoutMs: 15000 })
+      .then(result => {
+        cached = { executable, at: Date.now(), result };
+        return result;
+      })
+      .finally(() => pending.delete(executable));
+    pending.set(executable, request);
+  }
+  return formatUsage(await pending.get(executable), locale);
 }
 module.exports = { readUsage, formatUsage };

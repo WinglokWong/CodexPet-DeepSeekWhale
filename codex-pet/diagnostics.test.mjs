@@ -10,6 +10,24 @@ const command = hooks.hookCommand(options), events = Object.keys(EVENT_STATES);
 const config = { hooks: Object.fromEntries(events.map(e => [e, [{ hooks: [{ type: 'command', command }] }]])) };
 const base = { options, receipt: { receivedAt: null }, resolveExecutable: () => '/codex', checkExecutable() {}, read: async () => JSON.stringify(config) };
 const trusted = { data: [{ hooks: events.map(e => ({ eventName: e[0].toLowerCase()+e.slice(1), handlerType: 'command', command, sourcePath: join('/test','hooks.json'), enabled: true, trustStatus: 'trusted' })) }] };
+test('Windows diagnostics await discovery and distinguish a missing CLI from unavailable account or hook data', async () => {
+  const executable = 'C:\\Users\\Tester\\Desktop\\Codex App\\resources\\codex.exe';
+  const optionsWin = { ...options, platform: 'win32' };
+  const selectedCommand = hooks.hookCommand(optionsWin);
+  const installed = { hooks: Object.fromEntries(events.map(e => [e, [{ hooks: [{ type: 'command', command: selectedCommand }] }]])) };
+  const input = { ...base, options: optionsWin, read: async () => JSON.stringify(installed) };
+  let rpcPath;
+  const found = await diagnose({ ...input, resolveExecutable: async () => executable,
+    rpc: async (_method, _params, selected) => { rpcPath = selected.executable; return {}; } });
+  assert.equal(rpcPath, executable);
+  assert.equal(found.executable, executable);
+  assert.equal(found.cli, true);
+  assert.equal(found.trust, 'unknown');
+  const missing = await diagnose({ ...input, resolveExecutable: async () => null });
+  assert.equal(missing.executable, null);
+  assert.ok(missing.lines.includes('未找到 Windows 版 Codex CLI'));
+  assert.ok(missing.lines.includes('在“Codex CLI 路径”中选择 Codex 程序或快捷方式'));
+});
 test('Windows diagnostics count the command Codex will run', async () => {
   const windows = { ...options, platform: 'win32', executable: 'C:\\Tools\\node.exe', script: 'C:\\pet\\codex-pet\\hook.mjs' };
   const expected = hooks.hookCommand(windows);

@@ -6,7 +6,7 @@
 
 DSWhale is an animated desktop pet for macOS and Windows. Drag it around your screen, pick an animation, or connect it to Codex to see what your current turn is doing. The pet runs on its own without a Codex account, DSH, or an API key.
 
-[Download DSWhale v0.2.13 for macOS or Windows](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.13)
+[Download DSWhale v0.2.14 for macOS or Windows](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="A blue whale-themed pet displays a Chinese task status and an English Codex Usage bubble.">
 
@@ -14,11 +14,11 @@ DSWhale is an animated desktop pet for macOS and Windows. Drag it around your sc
 
 ## Download and install
 
-| Your computer | Download v0.2.13 | First launch |
+| Your computer | Download v0.2.14 | First launch |
 | --- | --- | --- |
-| Mac with Apple silicon, macOS 12 or later | [Apple silicon DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-arm64.dmg) | Drag `DSWhale.app` to Applications, eject the DMG, then open DSWhale. |
-| Intel Mac, macOS 12 or later | [Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-mac-x64.dmg) | Follow the same steps. Find your chip under **Apple menu → About This Mac**. |
-| Windows 10 or 11, Intel or AMD x64 | [Windows portable ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.13/CodexPet-DeepSeekWhale-0.2.13-win-x64.zip) | **Extract all** to a folder you plan to keep, then open `DSWhale/DSWhale.exe`. |
+| Mac with Apple silicon, macOS 12 or later | [Apple silicon DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-arm64.dmg) | Drag `DSWhale.app` to Applications, eject the DMG, then open DSWhale. |
+| Intel Mac, macOS 12 or later | [Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-mac-x64.dmg) | Follow the same steps. Find your chip under **Apple menu → About This Mac**. |
+| Windows 10 or 11, Intel or AMD x64 | [Windows portable ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | **Extract all** to a folder you plan to keep, then open `DSWhale/DSWhale.exe`. |
 
 The downloads include the runtime and animations. Each has a matching `.sha256` file on the release page. The Mac apps use ad hoc signatures and have no Apple notarization. The Windows executable is unsigned. The Apple silicon build has been run on hardware. The Intel and Windows packages have been checked for architecture and integrity, and still need testing on their target hardware.
 
@@ -38,7 +38,7 @@ Right-click the pet, or click its icon in the Mac menu bar or Windows notificati
 
 ## Connect to Codex (optional)
 
-Install Codex and sign in on the same computer. On Windows, use the native Windows CLI. A CLI installed only inside WSL has its own configuration.
+Install Codex and sign in on the same computer. On Windows, DSWhale looks for a native CLI, including the one bundled with the Codex desktop app. If you start Codex from the desktop, you can right-click the pet, open **Codex CLI Path → Choose Codex App or Shortcut…**, and select your usual Codex executable or shortcut. DSWhale verifies the CLI and remembers the selection. A CLI installed only inside WSL has its own configuration.
 
 **Check your usage.** Click the pet to see your account’s available short-term and weekly allowances and their reset times in your local time zone. This works before you install any hooks. DSWhale queries the read-only `account/rateLimits/read` interface. The bubble stays open for about 12 seconds and repeated clicks reuse the result for 30 seconds.
 
@@ -71,7 +71,7 @@ The setup menu item disappears once the handlers are installed. **Check Codex Co
 | Symptom | What to check |
 | --- | --- |
 | macOS blocks the app on first launch | Verify the download source and checksum. If your device policy allows it, use the option macOS offers under **System Settings → Privacy & Security → Open Anyway**. |
-| A click cannot start Codex | Check the CLI installation and login. For a custom location, set `CODEX_PET_CODEX_PATH` to the absolute path of the executable (`codex.exe` on Windows), then relaunch DSWhale. |
+| A click cannot start Codex | On Windows, check the current executable under **Codex CLI Path**. Select the Codex desktop app, its shortcut, or the native `codex.exe`. If the CLI is found but usage is unavailable, check your Codex login. |
 | Usage works but task states are missing | Choose **Check Codex Connection**, review the current path in `/hooks`, then start a turn that calls a tool. |
 | A source launch reports missing Electron, rolldown, or shared-core.js | Repeat the dependency and source-launch commands below. On a Mac with a version-managed Node.js installation, launch with `npm start` in your terminal. |
 

@@ -14,6 +14,7 @@
     "codex-pet/autostart.cjs",
     "codex-pet/autostart.test.mjs",
     "codex-pet/bubble.test.mjs",
+    "codex-pet/codex-path-menu.test.mjs",
     "codex-pet/codex-path.cjs",
     "codex-pet/codex-path.test.mjs",
     "codex-pet/codex-rpc.cjs",
@@ -36,6 +37,7 @@
     "codex-pet/trust-cache.cjs",
     "codex-pet/trust-cache.test.mjs",
     "codex-pet/usage.cjs",
+    "codex-pet/windows-codex.cjs",
     "docs/images/codex-pet-preview.png",
     "dsh-pet/.gitattributes",
     "dsh-pet/.github/workflows/hevc-alpha.yml",
@@ -273,6 +275,7 @@
     "dsh-pet/dsh-pet/package.json",
     "dsh-pet/dsh-pet/pnpm-lock.yaml",
     "dsh-pet/dsh-pet/pnpm-workspace.yaml",
+    "dsh-pet/dsh-pet/runtime/electron-helper/codex-path-menu.js",
     "dsh-pet/dsh-pet/runtime/electron-helper/constants.js",
     "dsh-pet/dsh-pet/runtime/electron-helper/events.js",
     "dsh-pet/dsh-pet/runtime/electron-helper/host-liveness.js",
@@ -381,7 +384,8 @@
     "scripts/package-mac.mjs",
     "scripts/package-win.mjs",
     "scripts/stage-app.mjs",
-    "scripts/verify-packaged.mjs"
+    "scripts/verify-packaged.mjs",
+    "scripts/verify-windows-codex.mjs"
   ],
   "excluded": [
     "design/",

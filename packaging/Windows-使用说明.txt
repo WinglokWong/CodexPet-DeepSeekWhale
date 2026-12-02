@@ -1,11 +1,11 @@
-DSWhale 0.2.13 · Windows x64 便携版
+DSWhale 0.2.14 · Windows x64 便携版
 
 首次启动
 
 1. 在 Windows 10／11 的 Intel 或 AMD 64 位电脑上，将 ZIP 和配套的 .sha256 文件放到同一文件夹。
 2. 在该文件夹打开 PowerShell。下面两条命令分别显示实际和预期的 SHA-256，比较两行的 64 位十六进制值，大小写均可。
-   (Get-FileHash '.\CodexPet-DeepSeekWhale-0.2.13-win-x64.zip' -Algorithm SHA256).Hash
-   Get-Content '.\CodexPet-DeepSeekWhale-0.2.13-win-x64.zip.sha256'
+   (Get-FileHash '.\CodexPet-DeepSeekWhale-0.2.14-win-x64.zip' -Algorithm SHA256).Hash
+   Get-Content '.\CodexPet-DeepSeekWhale-0.2.14-win-x64.zip.sha256'
 3. 在资源管理器中右键 ZIP，选择“全部解压”，将整个 DSWhale 文件夹保存在长期使用的位置。
 4. 双击文件夹里的 DSWhale.exe。动画、运行库和许可均随包提供，移动时请移动整个文件夹。这是未签名的测试构建。
 
@@ -17,7 +17,9 @@ DSWhale 0.2.13 · Windows x64 便携版
 
 连接 Codex（可选）
 
-普通桌宠可独立使用。如需查看额度或同步任务，请安装并登录 Windows 原生 Codex CLI。若使用自定义位置，可将环境变量 CODEX_PET_CODEX_PATH 设为原生 codex.exe 的绝对路径，再重新启动桌宠。
+普通桌宠可独立使用。要查看额度或同步任务，请在本机登录 Codex。DSWhale 会自动寻找原生 CLI。
+
+如果平时从桌面启动 Codex，右键桌宠或单击托盘图标，打开“Codex CLI 路径 → 选择 Codex 程序或快捷方式…”，选中平时打开的 Codex 程序或它的快捷方式，也可直接选原生 codex.exe。验证通过后立即生效，下次启动会记住这个选择。“查看当前路径…”可确认实际使用的 CLI，“恢复自动查找”可清除手动选择。自定义安装也可以使用环境变量 CODEX_PET_CODEX_PATH。
 
 点击桌宠可查看当前 Codex 账号提供的额度。要接收任务状态，选择菜单中的“安装 Codex 任务联动”，然后在 Codex CLI 中打开 /hooks，审核桌宠条目。新建或恢复任务后，可用“检查 Codex 联动”查看事件是否送达。Windows 便携版读写当前 Windows 用户的配置；仅安装在 WSL 内的 CLI 和配置属于另一套环境。
 

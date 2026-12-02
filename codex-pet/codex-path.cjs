@@ -1,33 +1,10 @@
 const { accessSync, constants } = require('node:fs');
 const { homedir } = require('node:os');
-const { posix, win32 } = require('node:path');
+const { posix } = require('node:path');
+const windows = require('./windows-codex.cjs');
 
 function isExecutable(file) {
   try { accessSync(file, constants.X_OK); return true; } catch { return false; }
-}
-
-function findWindowsCli(env, arch, executable) {
-  const pathKey = Object.keys(env).find(key => key.toLowerCase() === 'path');
-  const dirs = (env[pathKey] || '').split(';').map(dir => dir.replace(/^"(.*)"$/, '$1'));
-  if (env.LOCALAPPDATA) dirs.push(win32.join(env.LOCALAPPDATA, 'Programs', 'OpenAI', 'Codex', 'bin'));
-  if (env.APPDATA) dirs.push(win32.join(env.APPDATA, 'npm'));
-  const triple = arch === 'arm64' ? 'aarch64-pc-windows-msvc' : 'x86_64-pc-windows-msvc';
-  for (const dir of new Set(dirs.filter(dir => /^(?:[a-z]:[\\/]|\\\\)/i.test(dir)))) {
-    const binary = win32.join(dir, 'codex.exe');
-    if (executable(binary)) return binary;
-    // Global npm puts codex.cmd on PATH. Spawn the native executable directly.
-    if (!executable(win32.join(dir, 'codex.cmd'))) continue;
-    const scope = win32.join(dir, 'node_modules', '@openai');
-    const primary = win32.join(scope, 'codex');
-    const optional = 'codex-win32-' + arch;
-    for (const root of [win32.join(primary, 'node_modules', '@openai', optional), win32.join(scope, optional), primary]) {
-      for (const layout of ['bin', 'codex']) {
-        const native = win32.join(root, 'vendor', triple, layout, 'codex.exe');
-        if (executable(native)) return native;
-      }
-    }
-  }
-  return null;
 }
 
 // GUI launches may have a minimal PATH.
@@ -40,7 +17,7 @@ function resolveCodexExecutable({ env = process.env, home = homedir(), platform 
     }
     return override;
   }
-  if (platform === 'win32') return findWindowsCli(env, arch, executable);
+  if (platform === 'win32') return windows.findLocalCli(env, arch, home, executable);
   const { join, delimiter } = posix;
   const layouts = ['codex-cli/CodexCLI.app/Contents/MacOS/codex', 'codex'];
   for (const dir of applicationDirs) {
@@ -58,4 +35,21 @@ function resolveCodexExecutable({ env = process.env, home = homedir(), platform 
   }
   return 'codex';
 }
-module.exports = { resolveCodexExecutable };
+let preferred = null;
+let resolveWindows = windows.createWindowsResolver();
+
+function setPreferredCodexPath(file) {
+  preferred = file || null;
+  resolveWindows = windows.createWindowsResolver();
+}
+
+async function resolveCodexExecutableAsync(options) {
+  if ((options?.platform || process.platform) !== 'win32') return resolveCodexExecutable(options);
+  return options ? windows.discoverWindowsCodex(preferred, options) : resolveWindows(preferred);
+}
+
+module.exports = {
+  resolveCodexExecutable, resolveCodexExecutableAsync, setPreferredCodexPath,
+  resolveWindowsCodexSelection: windows.resolveWindowsCodexSelection,
+  verifyWindowsCodexCli: windows.verifyWindowsCodexCli,
+};

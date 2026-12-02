@@ -1,6 +1,20 @@
 // Shared by Electron main and renderer; animation identifiers are never translated.
 (function (root) {
   const translations = {
+    "Codex CLI 路径": ["Codex CLI のパス", "Codex CLI Path"],
+    "选择 Codex 程序或快捷方式…": ["Codex のアプリまたはショートカットを選択…", "Choose Codex App or Shortcut…"],
+    "查看当前路径…": ["現在のパスを表示…", "Show Current Path…"],
+    "恢复自动查找": ["自動検出に戻す", "Use Automatic Discovery"],
+    "已恢复自动查找": ["自動検出に戻しました", "Automatic discovery restored"],
+    "Windows 程序和快捷方式": ["Windows アプリとショートカット", "Windows apps and shortcuts"],
+    "未在所选位置找到可用的 Codex CLI": ["選択した場所に使用可能な Codex CLI が見つかりません", "No usable Codex CLI found at the selected location"],
+    "请选择 Codex 桌面程序、它的快捷方式或原生 codex.exe。": ["Codex デスクトップアプリ、そのショートカット、または Windows ネイティブ版の codex.exe を選んでください。", "Choose the Codex desktop app, its shortcut, or the native codex.exe."],
+    "已保存 Codex CLI 路径": ["Codex CLI のパスを保存しました", "Codex CLI path saved"],
+    "无法设置或读取 Codex 路径": ["Codex のパスを設定または取得できません", "Unable to set or read the Codex path"],
+    "未找到 Windows 版 Codex CLI": ["Windows 版 Codex CLI が見つかりません", "Windows Codex CLI not found"],
+    "已找到 Codex，但无法启动": ["Codex は見つかりましたが、起動できません", "Codex was found but could not start"],
+    "Codex 路径": ["Codex のパス", "Codex Path"],
+    "在“Codex CLI 路径”中选择 Codex 程序或快捷方式": ["「Codex CLI のパス」で Codex アプリまたはショートカットを選んでください", "Choose the Codex app or its shortcut under Codex CLI Path"],
 "检查 Codex 联动": ["Codex 連携を確認", "Check Codex Connection"],"Codex 联动检查": ["Codex 連携チェック", "Codex Connection Check"],"Codex：已找到": ["Codex：検出済み", "Codex: found"],"Codex：未找到可执行程序": ["Codex：実行ファイルが見つかりません", "Codex: executable not found"],"Hooks：已安装": ["Hooks：設定済み", "Hooks: installed"],"Hooks：安装不完整": ["Hooks：設定が不完全です", "Hooks: incomplete"],"Hooks：未安装或路径已变化": ["Hooks：未設定またはパス変更", "Hooks: missing or path changed"],"Hooks：配置无法读取": ["Hooks：設定を読み取れません", "Hooks: cannot read configuration"],"信任：已确认": ["信頼：確認済み", "Trust: confirmed"],"信任：请在 /hooks 中审核": ["信頼：/hooks で確認してください", "Trust: review in /hooks"],"信任：暂时无法确认": ["信頼：現在確認できません", "Trust: could not verify"],"Hooks：发现重复条目": ["Hooks：重複あり", "Hooks: duplicate entries"],"事件：本地服务检查失败": ["イベント：ローカルサービス応答なし", "Events: local service unavailable"],"事件：本次启动已收到": ["イベント：今回の起動後に受信済み", "Events: received since launch"],"事件：本次启动尚未收到": ["イベント：今回の起動後は未受信", "Events: none since launch"],"请先安装 Codex，再重试": ["Codex をインストールして再試行", "Install Codex, then retry"],"请重新安装任务联动": ["タスク連携を再設定してください", "Reinstall task hooks"],"请检查 hooks 配置文件": ["hooks 設定ファイルを確認", "Check the hooks configuration"],"请在 Codex CLI 检查 /hooks": ["Codex CLI の /hooks を確認", "Check /hooks in Codex CLI"],"请新建任务，执行后再检查": ["新しいタスクを実行して再確認", "Run a new task, then check again"],"检查失败，请稍后重试": ["確認に失敗しました。再試行してください", "Check failed. Please try again"],
   "语言": [
     "言語",

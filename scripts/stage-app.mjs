@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const productName = 'DSWhale';
 export const releaseName = 'CodexPet-DeepSeekWhale';
-export const version = '0.2.13';
+export const version = '0.2.14';
 export const electronVersion = '43.3.0';
 
 // Both distributions ship only the standalone app, never the development tree.
@@ -20,7 +20,7 @@ export async function stageApplication(stage) {
     await cp(join(root, 'packaging', name), join(stage, 'packaging', name));
   }
   for (const name of ['app-main.cjs', 'server.mjs', 'state.mjs', 'hook.mjs', 'install-hooks.mjs', 'usage.cjs',
-    'autostart.cjs', 'packaged-hooks.cjs', 'codex-rpc.cjs', 'codex-path.cjs', 'trust-cache.cjs', 'hook-config.cjs', 'diagnostics.cjs']) {
+    'autostart.cjs', 'packaged-hooks.cjs', 'codex-rpc.cjs', 'codex-path.cjs', 'windows-codex.cjs', 'trust-cache.cjs', 'hook-config.cjs', 'diagnostics.cjs']) {
     await cp(join(root, 'codex-pet', name), join(stage, 'codex-pet', name));
   }
   await cp(join(source, 'runtime'), join(stage, 'pet/runtime'), { recursive: true });

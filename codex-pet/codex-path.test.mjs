@@ -48,3 +48,83 @@ test('retains legacy layout, explicit override and CLI-only installs', () => {
   assert.equal(resolve(['/custom/bin/codex'], { PATH: '/custom/bin' }), '/custom/bin/codex');
   assert.equal(resolve([]), 'codex');
 });
+
+const { resolveCodexExecutableAsync, resolveWindowsCodexSelection, setPreferredCodexPath } = createRequire(import.meta.url)('./codex-path.cjs');
+const { createWindowsResolver } = createRequire(import.meta.url)('./windows-codex.cjs');
+const settings = (files, overrides = {}) => ({
+  platform: 'win32', arch: 'x64', env: { USERPROFILE: 'C:\\Users\\王' }, home: 'C:\\Users\\王',
+  verify: async file => files.includes(file), exists: async file => files.includes(file),
+  locations: async () => ({}), relocated: async () => [], ...overrides,
+});
+
+test('prefers a valid saved CLI, then the environment override, and ignores stale selections', async () => {
+  const preferred = 'D:\\工具 A\\codex.exe', custom = 'D:\\工具 B\\codex.exe';
+  const standalone = 'D:\\codex-home\\packages\\standalone\\current\\bin\\codex.exe';
+  const files = [preferred, custom, standalone];
+  const options = settings(files, { env: { CODEX_HOME: 'D:\\codex-home', CODEX_PET_CODEX_PATH: custom } });
+  setPreferredCodexPath(preferred);
+  try {
+    assert.equal(await resolveCodexExecutableAsync(options), preferred);
+    files.shift();
+    assert.equal(await resolveCodexExecutableAsync(options), custom);
+    files.shift();
+    assert.equal(await resolveCodexExecutableAsync(options), standalone);
+  } finally { setPreferredCodexPath(null); }
+});
+
+test('discovers a registered MSIX on a secondary drive and a running portable desktop app', async () => {
+  const msix = 'E:\\WindowsApps\\OpenAI.Codex_12.0.0_x64__2p2nqsd0c76g0';
+  const cli = msix + '\\app\\resources\\codex.exe';
+  const gui = 'D:\\App Files\\ChatGPT.exe';
+  const siblings = 'D:\\App Files\\resources\\codex-cli\\bin\\codex.exe';
+  let registrations = { apps: [msix] };
+  const options = settings([cli, siblings], { exists: async p => p === gui, locations: async () => registrations });
+  assert.equal(await resolveCodexExecutableAsync(options), cli);
+  registrations = { running: [gui] };
+  assert.equal(await resolveCodexExecutableAsync(options), siblings);
+});
+
+test('desktop and .lnk targets resolve to a verified CLI, including OneDrive and redirected desktops', async () => {
+  const desktop = 'C:\\OneDrive - Team\\Desktop', link = desktop + '\\Codex.lnk';
+  const gui = 'E:\\Codex App\\Codex.exe', cli = 'E:\\Codex App\\resources\\codex.exe';
+  const options = settings([cli], {
+    locations: async () => ({ desktops: [desktop] }), exists: async p => p === link || p === gui,
+    shortcut: async path => path === link ? { target: gui } : null,
+  });
+  assert.equal(await resolveCodexExecutableAsync(options), cli);
+  assert.equal(await resolveWindowsCodexSelection(link, options), cli);
+  assert.equal(await resolveWindowsCodexSelection(gui, options), cli);
+  assert.equal(await resolveWindowsCodexSelection('Codex.exe', options), null);
+  const loose = desktop + '\\Codex.exe';
+  assert.equal(await resolveCodexExecutableAsync(settings([loose], { env: { OneDrive: 'C:\\OneDrive - Team' } })), loose);
+});
+
+test('reuses overlapping discoveries, retries misses and abandons vanished or replaced selections', async () => {
+  let count = 0, result = null, time = 0;
+  const resolve = createWindowsResolver(async () => { count++; return result; }, async p => p === result, () => time);
+  assert.deepEqual(await Promise.all([resolve(null), resolve(null)]), [null, null]);
+  assert.equal(count, 1);
+  result = 'first.exe';
+  assert.equal(await resolve(null), null);
+  time = 5001;
+  assert.equal(await resolve(null), 'first.exe');
+  result = 'updated.exe';
+  assert.equal(await resolve(null), 'updated.exe');
+  assert.equal(count, 3);
+  result = 'picked.exe';
+  assert.equal(await resolve(result), 'picked.exe');
+});
+
+
+test('Store shortcuts use their registered app and ignore unrelated executable targets', async () => {
+  const link = 'D:\\Desktop\\ChatGPT.lnk', gui = 'C:\\Windows\\explorer.exe';
+  const root = 'E:\\WindowsApps\\OpenAI.Codex_12_x64__2p2nqsd0c76g0';
+  const cli = root + '\\app\\resources\\codex.exe';
+  const options = settings([cli], { exists: async p => p === link, locations: async () => ({ apps: [root] }),
+    shortcut: async () => ({ target: gui, args: 'shell:AppsFolder\\OpenAI.Codex_2p2nqsd0c76g0!App' }) });
+  assert.equal(await resolveWindowsCodexSelection(link, options), cli);
+  const probes = [];
+  assert.equal(await resolveWindowsCodexSelection(link, { ...options, shortcut: async () => ({ target: 'D:\\Tools\\other.exe' }),
+    verify: async candidate => { probes.push(candidate); return true; } }), null);
+  assert.deepEqual(probes, []);
+});
