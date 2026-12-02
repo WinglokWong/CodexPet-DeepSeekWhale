@@ -28,6 +28,7 @@ jobs:
       - name: Build Windows x64 ZIP
         run: npm run package:win
       - name: Verify the exported ZIP and bundled hooks
+        id: unpack
         shell: pwsh
         run: |
           $zip = Get-Item 'dist/CodexPet-DeepSeekWhale-*-win-x64.zip'
@@ -50,6 +51,7 @@ jobs:
           $app = Join-Path $env:RUNNER_TEMP '桌宠 Windows test/DSWhale'
           node scripts/verify-windows-codex.mjs $app ($binaries[0].FullName)
       - name: Launch the extracted app and verify its tray, window and animation
+        if: ${{ !cancelled() && steps.unpack.outcome == 'success' }}
         shell: pwsh
         run: |
           $dest = Join-Path $env:RUNNER_TEMP '桌宠 Windows test'
