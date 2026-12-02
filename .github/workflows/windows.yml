@@ -27,7 +27,7 @@ jobs:
         run: npm test
       - name: Build Windows x64 ZIP
         run: npm run package:win
-      - name: Verify the exported ZIP and run the extracted app
+      - name: Verify the exported ZIP and bundled hooks
         shell: pwsh
         run: |
           $zip = Get-Item 'dist/CodexPet-DeepSeekWhale-*-win-x64.zip'
@@ -39,14 +39,6 @@ jobs:
           node scripts/verify-packaged.mjs $app
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-          $env:CODEX_HOME = Join-Path $dest 'codex-home'
-          $env:CODEX_PET_TEST_DATA = Join-Path $dest 'pet-data'
-          $env:DSH_PET_SMOKE = '1'
-          $env:CODEX_PET_PACKAGE_SMOKE = '1'
-          $env:DSH_PET_SMOKE_OUT = Join-Path $dest 'pet.png'
-          $pet = Start-Process -FilePath (Join-Path $app 'DSWhale.exe') -PassThru
-          if (!$pet.WaitForExit(90000)) { $pet.Kill(); throw 'Pet startup timed out' }
-          if ($pet.ExitCode -ne 0 -or !(Test-Path -LiteralPath $env:DSH_PET_SMOKE_OUT)) { throw 'Pet window smoke check failed' }
       - name: Discover a desktop executable and connect to the native Codex CLI
         shell: pwsh
         run: |
@@ -57,6 +49,27 @@ jobs:
           if ($binaries.Count -ne 1) { throw "Expected one native Codex CLI in the npm fixture, found $($binaries.Count)" }
           $app = Join-Path $env:RUNNER_TEMP '桌宠 Windows test/DSWhale'
           node scripts/verify-windows-codex.mjs $app ($binaries[0].FullName)
+      - name: Launch the extracted app and verify its tray, window and animation
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP '桌宠 Windows test'
+          $app = Join-Path $dest 'DSWhale'
+          $env:CODEX_HOME = Join-Path $dest 'codex-home'
+          $env:CODEX_PET_TEST_DATA = Join-Path $dest 'pet-data'
+          $env:DSH_PET_SMOKE = '1'
+          $env:CODEX_PET_PACKAGE_SMOKE = '1'
+          $env:DSH_PET_SMOKE_OUT = Join-Path $dest 'pet.png'
+          $stdout = Join-Path $dest 'pet.stdout.log'
+          $stderr = Join-Path $dest 'pet.stderr.log'
+          $pet = Start-Process -FilePath (Join-Path $app 'DSWhale.exe') -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $finished = $pet.WaitForExit(90000)
+          if (!$finished) { $pet.Kill($true) }
+          $pet.WaitForExit()
+          if (!$finished -or $pet.ExitCode -ne 0 -or !(Test-Path -LiteralPath $env:DSH_PET_SMOKE_OUT)) {
+            Get-Content -LiteralPath $stdout -Tail 50 -ErrorAction Continue
+            Get-Content -LiteralPath $stderr -Tail 50 -ErrorAction Continue
+            throw "Pet window smoke check failed (finished=$finished, exit=$($pet.ExitCode))"
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: CodexPet-DeepSeekWhale-Windows-x64

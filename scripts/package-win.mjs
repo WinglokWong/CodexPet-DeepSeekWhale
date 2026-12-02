@@ -74,12 +74,22 @@ try {
   await cp(join(root, 'packaging', instructions), join(bundle, instructions));
   await verifyBundle(bundle);
 
-  // Windows and macOS both ship BSD tar. Explicit UTF-8 preserves Chinese animation names.
-  const tar = process.platform === 'win32' ? join(process.env.SystemRoot, 'System32/tar.exe') : 'tar';
   const archive = join(work, archiveName);
-  execFileSync(tar, ['--format', 'zip', '--options', 'zip:hdrcharset=UTF-8', '-cf', archive, productName], {
-    cwd: work, stdio: 'inherit', env: { ...process.env, COPYFILE_DISABLE: '1' },
-  });
+  if (process.platform === 'win32') {
+    const powershell = join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
+    const zip = [
+      "$ErrorActionPreference = 'Stop'",
+      'Add-Type -AssemblyName System.IO.Compression.FileSystem',
+      '[IO.Compression.ZipFile]::CreateFromDirectory($env:DSWHALE_BUNDLE, $env:DSWHALE_ARCHIVE, [IO.Compression.CompressionLevel]::Optimal, $true, [Text.Encoding]::UTF8)',
+    ].join('; ');
+    execFileSync(powershell, ['-NoProfile', '-NonInteractive', '-Command', zip], {
+      env: { ...process.env, DSWHALE_BUNDLE: bundle, DSWHALE_ARCHIVE: archive }, stdio: 'inherit', windowsHide: true,
+    });
+  } else {
+    execFileSync('tar', ['--format', 'zip', '--options', 'zip:hdrcharset=UTF-8', '-cf', archive, productName], {
+      cwd: work, stdio: 'inherit', env: { ...process.env, COPYFILE_DISABLE: '1' },
+    });
+  }
   const digest = await sha256(archive);
   await writeFile(archive + '.sha256', digest + '  ' + archiveName + '\n');
   await rename(archive, join(output, archiveName));
