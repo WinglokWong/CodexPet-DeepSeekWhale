@@ -650,6 +650,8 @@ async function startDesktop() {
     setTimeout(() => app.exit(0), 0);
     return;
   }
+  // The bundle starts as an agent. Only the interactive pet should occupy the Dock.
+  if (macDesktopPet) app.setActivationPolicy('regular');
   console.error(
     '[dsh-pet-desktop-helper] displays: ' +
       JSON.stringify(deskGeometry()) +
@@ -936,7 +938,6 @@ async function startDesktop() {
   // 显示器热更新：分辨率/缩放变化、插拔屏、旋转都会让桌面几何失效。原先几何只在
   // createPetWindows() 算一次并经 URL query 注入，渲染端 VIEW 是模块顶层常量，运行期永不更新——
   // 表现为「改了分辨率后可移动范围还是旧的」。这里重算并推给所有窗口，渲染端就地重挂。
-  let displaysTimer = null;
   const pushDisplays = () => {
     const geo = deskGeometry();
     lastRequestedBounds.clear(); // 坐标系变了，去重缓存作废，下一帧必须真的重设一次
@@ -944,34 +945,17 @@ async function startDesktop() {
       if (!win.isDestroyed()) win.webContents.send('pet:displays', geo);
     }
     console.error('[dsh-pet-desktop-helper] displays changed: ' + JSON.stringify(geo));
-    // 主屏缩放可能一起变了（它决定宠物的尺寸补偿）。线性化生效期间 screen API 只报被强制的值，
-    // 真实值只能靠探测子进程拿；不一致就刷新缓存，下次启动自动用上。
-    if (FORCED_SCALE > 0) {
-      setTimeout(() => {
-        const real = probePrimaryScale();
-        if (real > 0 && Math.abs(real - PRIMARY_SCALE) > 1e-6) {
-          console.error(
-            '[dsh-pet-desktop-helper] primary scaleFactor changed ' +
-              PRIMARY_SCALE +
-              ' -> ' +
-              real +
-              '; restart the desktop pet to resize',
-          );
-        }
-      }, 1000).unref?.();
+  };
+  const refreshPrimaryScale = () => {
+    const real = probePrimaryScale();
+    if (real > 0 && Math.abs(real - PRIMARY_SCALE) > 1e-6) {
+      console.error(`[dsh-pet-desktop-helper] primary scaleFactor changed ${PRIMARY_SCALE} -> ${real}; restart the desktop pet to resize`);
     }
   };
-  /** 显示器事件会连发（一次改动能来好几条），去抖后只重算一次 */
-  const scheduleDisplays = () => {
-    if (displaysTimer) clearTimeout(displaysTimer);
-    displaysTimer = setTimeout(() => {
-      displaysTimer = null;
-      pushDisplays();
-    }, 300);
-  };
-  screen.on('display-metrics-changed', scheduleDisplays);
-  screen.on('display-added', scheduleDisplays);
-  screen.on('display-removed', scheduleDisplays);
+  const stopDisplayUpdates = require('./display-changes.js').watchDisplayChanges(screen, {
+    macDesktopPet, updateGeometry: pushDisplays, probeScale: FORCED_SCALE > 0 ? refreshPrimaryScale : null,
+  });
+  app.once('will-quit', stopDisplayUpdates);
 
   // 冒烟自检模式（默认关闭）：DSH_PET_SMOKE=1 时延时截图到 DSH_PET_SMOKE_OUT 后退出，
   // 用于验证窗口/渲染/动画链路（如 CI 或本地验证）。

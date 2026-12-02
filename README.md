@@ -6,7 +6,7 @@
 
 一只住在 macOS 或 Windows 桌面上的小鲸鱼。它会散步、打瞌睡，也能在你使用 Codex 时用气泡告诉你任务进展。桌宠可以独立使用。想查看剩余额度或同步任务时，再连接自己的 Codex 账号。
 
-[下载 macOS v0.2.15](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.15) · [下载 Windows v0.2.14](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
+[下载 macOS v0.2.16](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.16) · [下载 Windows v0.2.14](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/tag/v0.2.14)
 
 <img src="docs/images/codex-pet-preview.png" width="640" alt="左侧是中文任务气泡，右侧是英文 Codex 额度气泡">
 
@@ -16,8 +16,8 @@
 
 | 你的电脑 | 安装包 | 首次启动 |
 | --- | --- | --- |
-| macOS 12 及以上，Apple 芯片（M 系列） | [下载 ARM64 DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-arm64.dmg) | 把 `DSWhale.app` 拖进「应用程序」，弹出 DMG，再打开应用 |
-| macOS 12 及以上，Intel 芯片 | [下载 Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.15/CodexPet-DeepSeekWhale-0.2.15-mac-x64.dmg) | 与 Apple 芯片版相同 |
+| macOS 12 及以上，Apple 芯片（M 系列） | [下载 ARM64 DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.16/CodexPet-DeepSeekWhale-0.2.16-mac-arm64.dmg) | 把 `DSWhale.app` 拖进「应用程序」，弹出 DMG，再打开应用 |
+| macOS 12 及以上，Intel 芯片 | [下载 Intel DMG](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.16/CodexPet-DeepSeekWhale-0.2.16-mac-x64.dmg) | 与 Apple 芯片版相同 |
 | Windows 10／11，64 位 Intel 或 AMD 处理器 | [下载 x64 便携 ZIP](https://github.com/WinglokWong/CodexPet-DeepSeekWhale/releases/download/v0.2.14/CodexPet-DeepSeekWhale-0.2.14-win-x64.zip) | **全部解压**到长期使用的位置，打开 `DSWhale` 文件夹，双击 `DSWhale.exe` |
 
 安装包自带运行环境，普通用户无需安装 Node.js、DSH 或填写 API Key。Mac 芯片类型可以在苹果菜单 →「关于本机」查看。运行时，Mac 的 Dock 和菜单栏都会显示图标。在 Windows 上，菜单入口位于时钟旁的通知区域。

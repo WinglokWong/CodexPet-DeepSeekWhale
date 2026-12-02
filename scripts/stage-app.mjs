@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const productName = 'DSWhale';
 export const releaseName = 'CodexPet-DeepSeekWhale';
-export const macVersion = '0.2.15';
+export const macVersion = '0.2.16';
 export const windowsVersion = '0.2.14';
 export const electronVersion = '43.3.0';
 

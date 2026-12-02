@@ -17,7 +17,7 @@ for (const arch of architectures) {
     appVersion: version, buildVersion: version, electronVersion, platform: 'darwin', arch,
     out: join(root, 'dist'), overwrite: true, prune: false, asar: false,
     download: { mirrorOptions: { mirror: 'https://npmmirror.com/mirrors/electron/' } },
-    extendInfo: { CFBundleIconName: 'Icon', LSMinimumSystemVersion: '12.0', LSUIElement: false, NSHumanReadableCopyright: 'Based on dsh-pet, Copyright 2026 PC2005-cloud (MIT).' },
+    extendInfo: { CFBundleIconName: 'Icon', LSMinimumSystemVersion: '12.0', LSUIElement: true, NSHumanReadableCopyright: 'Based on dsh-pet, Copyright 2026 PC2005-cloud (MIT).' },
   });
   const app = join(paths[0], productName + '.app');
   // Ship the compiled Icon Composer catalog so builds on earlier macOS versions retain the same icon.
